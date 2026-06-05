@@ -58,6 +58,7 @@ python main.py
 - Press `Q` to quit
 
 ## Project Structure
+```text
 DrowsyGuard/
 ├── assets/
 │   └── alarm.wav        # Alert sound
@@ -68,6 +69,7 @@ DrowsyGuard/
 ├── alert.py             # Alarm system
 ├── utils.py             # Visual overlay
 └── requirements.txt
+```
 
 ## How It Works
 1. Webcam captures live video feed
