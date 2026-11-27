@@ -30,7 +30,7 @@ def draw_ui(
         state_color = (0, 220, 0)
 
     cv2.rectangle(frame, (0, 0), (frame.shape[1], 154), (24, 24, 24), -1)
-    cv2.putText(frame, f"DrowsyGuard | {state}", (12, 27),
+    cv2.putText(frame, f"Biyahe Buddy | {state}", (12, 27),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.62, state_color, 2)
     cv2.putText(frame, f"EAR: {ear:.2f} / {config.EAR_THRESHOLD:.2f}", (12, 55),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.52, (235, 235, 235), 1)

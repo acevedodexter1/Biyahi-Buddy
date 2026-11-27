@@ -107,7 +107,7 @@ def main():
             draw_eye_dots(frame, left_pts)
             draw_eye_dots(frame, right_pts)
 
-            cv2.imshow("DrowsyGuard", frame)
+            cv2.imshow("Biyahe Buddy", frame)
             if cv2.waitKey(1) & 0xFF == ord("q"):
                 break
     finally:

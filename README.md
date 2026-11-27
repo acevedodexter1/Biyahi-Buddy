@@ -1,6 +1,6 @@
-# DrowsyGuard 🚗
+# Biyahe Buddy 🚗
 
-Real-time driver drowsiness detection using Python, OpenCV, and MediaPipe.
+**Biyahe Buddy** is a real-time driver drowsiness detection system using Python, OpenCV, and MediaPipe.
 Monitors eye aspect ratio (EAR) in real-time and triggers an alert when
 drowsiness is detected.
 
@@ -62,6 +62,10 @@ python main.py
 - Session events and a summary are saved under `logs/`
 - Press `Q` to quit
 
+### Try the live camera in Google Colab
+
+Open [DrowsyGuard_Colab.ipynb](./DrowsyGuard_Colab.ipynb) in Google Colab and run the cells from top to bottom. Approve the browser's webcam permission, click **Enable alarm sound**, and use **Stop camera** to end the session. Colab processes webcam frames in its remote runtime, so performance and alert latency depend on your connection and runtime.
+
 ## Project Structure
 ```text
 DrowsyGuard/
@@ -70,6 +74,7 @@ DrowsyGuard/
 ├── models/
 │   └── face_landmarker.task  # MediaPipe model
 ├── logs/                # Created automatically for session CSV logs
+├── DrowsyGuard_Colab.ipynb  # Colab video-processing notebook
 ├── main.py              # Entry point
 ├── detector.py          # EAR logic + MediaPipe
 ├── alert.py             # Alarm system
