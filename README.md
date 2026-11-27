@@ -1,7 +1,7 @@
 # DrowsyGuard 🚗
 
 Real-time driver drowsiness detection using Python, OpenCV, and MediaPipe.
-Monitors eye aspect ratio (EAR) in real-time and triggers an alarm when 
+Monitors eye aspect ratio (EAR) in real-time and triggers an alert when
 drowsiness is detected.
 
 ## Demo
@@ -10,8 +10,10 @@ drowsiness is detected.
 ## Features
 - Real-time eye tracking using MediaPipe Face Landmarker
 - Eye Aspect Ratio (EAR) algorithm for drowsiness detection
-- Instant audio alarm with automatic stop when driver is alert
-- Live EAR value display on screen
+- Instant audio alert with automatic stop when driver is alert
+- Live dashboard for EAR, face visibility, lighting, sound, and session stats
+- Startup checks for the model, webcam, and alert audio
+- CSV event log and session summary in `logs/`
 - Lightweight — runs on low-spec hardware
 
 ## Tech Stack
@@ -53,20 +55,25 @@ python main.py
 ```
 - App opens your webcam automatically
 - Keep your face visible to the camera
+- Startup diagnostics check the webcam, model, and alert sound
 - Close your eyes for ~1 second → alarm triggers
 - Open your eyes → alarm stops
+- Face-loss and low-light warnings appear in the dashboard
+- Session events and a summary are saved under `logs/`
 - Press `Q` to quit
 
 ## Project Structure
 ```text
 DrowsyGuard/
 ├── assets/
-│   └── alarm.wav        # Alert sound
+│   └── sound.wav        # Drowsiness alert sound
 ├── models/
 │   └── face_landmarker.task  # MediaPipe model
+├── logs/                # Created automatically for session CSV logs
 ├── main.py              # Entry point
 ├── detector.py          # EAR logic + MediaPipe
 ├── alert.py             # Alarm system
+├── session_log.py       # Session event log and summary
 ├── utils.py             # Visual overlay
 └── requirements.txt
 ```

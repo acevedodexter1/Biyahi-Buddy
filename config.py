@@ -1,11 +1,14 @@
-# Drowsiness Detection 
-EAR_THRESHOLD   = 0.25   # Eye Aspect Ratio below which eye is "closed"
-CONSEC_FRAMES   = 20     # Consecutive frames needed to trigger alarm
+import os
 
-# MediaPipe 
-MODEL_PATH                    = "models/face_landmarker.task"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+EAR_THRESHOLD = 0.25
+CONSEC_FRAMES = 20
 MIN_FACE_DETECTION_CONFIDENCE = 0.7
-MIN_TRACKING_CONFIDENCE       = 0.7
+MIN_TRACKING_CONFIDENCE = 0.7
+LOW_LIGHT_THRESHOLD = 45
 
-# Assets 
-ALARM_PATH = "assets/alarm.wav"
+MODEL_PATH = os.path.join(BASE_DIR, "models", "face_landmarker.task")
+
+ALARM_PATH = os.path.join(BASE_DIR, "assets", "sound.wav")
+LOG_DIR = os.path.join(BASE_DIR, "logs")

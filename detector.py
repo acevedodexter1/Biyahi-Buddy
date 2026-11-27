@@ -50,10 +50,12 @@ class DrowsinessDetector:
 
         is_drowsy  = False
         avg_ear    = 0.0
+        face_detected = False
         left_pts   = []
         right_pts  = []
 
         if result.face_landmarks:
+            face_detected = True
             landmarks = result.face_landmarks[0]
             left_ear,  left_pts  = get_ear(landmarks, LEFT_EYE,  w, h)
             right_ear, right_pts = get_ear(landmarks, RIGHT_EYE, w, h)
@@ -67,6 +69,12 @@ class DrowsinessDetector:
             else:
                 self.frame_counter = 0
                 self.alarm_on      = False
+        else:
+            self.frame_counter = 0
+            self.alarm_on = False
 
 
-        return frame, is_drowsy, avg_ear, left_pts, right_pts
+        return frame, is_drowsy, avg_ear, left_pts, right_pts, face_detected
+
+    def close(self):
+        self.detector.close()
